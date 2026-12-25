@@ -265,7 +265,7 @@
   </footer>
 
   <!-- Global ⌘K Search Modal -->
-  <div id="searchModal" onclick="if(event.target===this) closeSearch()" class="fixed inset-0 z-50 hidden items-start justify-center pt-16 sm:pt-24 px-4" style="background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(6px);">
+  <div id="searchModal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeSearch()" class="fixed inset-0 z-50 hidden items-start justify-center pt-16 sm:pt-24 px-4" style="background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(6px);">
     <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-2xl w-full overflow-hidden">
       <div class="px-4 py-3.5 border-b border-slate-200 flex items-center gap-3">
         <span class="text-slate-400" id="smSearchIc"></span>
@@ -281,12 +281,12 @@
   </div>
 
   <!-- Field Note Reader Modal (Expanded Paper Card) -->
-  <div id="noteModal" onclick="if(event.target===this) closeNoteModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: rgba(15, 23, 42, 0.50); backdrop-filter: blur(8px);">
+  <div id="noteModal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeNoteModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: rgba(15, 23, 42, 0.50); backdrop-filter: blur(8px);">
     <div id="noteModalCard" class="max-w-lg w-full rounded-3xl p-7 sm:p-8 space-y-5 shadow-2xl relative"></div>
   </div>
 
   <!-- Real Web Crypto AES-256-GCM Private Vault Unlock Modal -->
-  <div id="vaultModal" onclick="if(event.target===this) closeVaultModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: rgba(15, 23, 42, 0.52); backdrop-filter: blur(8px);">
+  <div id="vaultModal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeVaultModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: rgba(15, 23, 42, 0.52); backdrop-filter: blur(8px);">
     <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-md w-full p-6 sm:p-7 space-y-5">
       <div class="flex items-start justify-between gap-3">
         <div class="space-y-1">
@@ -397,6 +397,7 @@ const G = {
 function esc(s) { return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function fmtRich(s) { return esc(s).replace(/`([^`]+)`/g, '<code class="inline-pill">$1</code>').replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-ink">$1</strong>'); }
 function padId(n) { return n >= 100 ? String(n) : String(n).padStart(2, "0"); }
+function stripMd(s) { return esc(String(s || "").replace(/\*\*/g, "").replace(/`/g, "")); }
 
 let toastT = null;
 function showToast(msg) {
@@ -621,7 +622,7 @@ function renderSearchResults(q) {
           <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-[#FFF4EC] text-[#FF6B1A] font-mono">${esc(it.badge)}</span>
           <span class="text-sm font-bold text-slate-900 truncate">${esc(it.title)}</span>
         </div>
-        <p class="text-xs text-slate-500 line-clamp-1 mt-0.5">${esc(it.sub)}</p>
+        <p class="text-xs text-slate-500 line-clamp-1 mt-0.5">${stripMd(it.sub)}</p>
       </div>
       <span class="text-[11px] font-medium text-slate-400 shrink-0 pt-0.5">${it.type}</span>
     </button>`;
@@ -697,7 +698,7 @@ function renderHome() {
           <button onclick="openSearch()" class="w-full bg-white/95 hover:bg-white rounded-full px-5 py-3.5 border border-slate-200 shadow-md flex items-center justify-between gap-3 text-left transition-all cursor-pointer group">
             <span class="flex items-center gap-3 text-sm text-slate-400 group-hover:text-slate-600 truncate">
               <span class="text-slate-500">${ic("search", 16)}</span>
-              <span>快速搜尋長文、思維模型、合夥股權、ASI 趨勢...</span>
+              <span>搜尋長文、思維模型、合夥股權...</span>
             </span>
             <kbd class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-slate-100 text-slate-500 border border-slate-200 shrink-0">⌘K</kbd>
           </button>
@@ -780,7 +781,7 @@ function renderHome() {
                         <span class="text-slate-300 group-hover:text-[#FF6B1A] transition-colors">${ic("arrowUR", 14)}</span>
                       </div>
                       <h4 class="text-sm font-extrabold text-slate-900 group-hover:text-[#FF6B1A] transition-colors">${esc(m.name)}</h4>
-                      <p class="text-xs text-slate-500 leading-relaxed line-clamp-2">${esc(m.core)}</p>
+                      <p class="text-xs text-slate-500 leading-relaxed line-clamp-2">${stripMd(m.core)}</p>
                     </div>
                   </a>`;
                 }).join("")}
@@ -844,7 +845,7 @@ function renderHome() {
                 <span class="text-slate-400">SYSTEM MATURITY · V3 → V4 GARDEN</span>
                 <span class="text-[#FF6B1A] font-bold tnum">190 / 200 SEEDS</span>
               </div>
-              <div class="grid grid-cols-20 gap-1">
+              <div class="grid gap-1" style="grid-template-columns: repeat(20, minmax(0, 1fr));">
                 ${Array.from({length: 20}, (_, i) => `<div class="h-2.5 rounded-xs ${i < 19 ? 'bg-[#FF6B1A]' : 'bg-white/15'}"></div>`).join("")}
               </div>
             </div>
@@ -1017,7 +1018,7 @@ function renderModelCardsHtml(list) {
           </span>
         </div>
         <h3 class="text-base font-extrabold text-slate-900 group-hover:text-[#FF6B1A] transition-colors">${esc(m.name)}</h3>
-        <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">${esc(m.core)}</p>
+        <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">${stripMd(m.core)}</p>
       </div>
       <div class="text-[11px] font-mono text-slate-400 truncate pt-2 border-t border-slate-100">${esc(m.en)}</div>
     </a>`;
