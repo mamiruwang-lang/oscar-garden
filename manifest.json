@@ -1,0 +1,16 @@
+{
+  "name": "Oscar Garden — Oscar 的思維書房",
+  "short_name": "Oscar Garden",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FF6B1A",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Oscar Garden — Oscar 的思維書房</title>
+  <meta name="description" content="Oscar 的個人思維書房與跨學科知識花園：深度長文、190 條思維模型、靈感紙卡與決策系統。" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./assets/icon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <script src="./assets/tailwindcss.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      margin: 0; padding: 0;
+      background: #FFFFFF;
+      color: #0F172A;
+      overflow-x: hidden;
+      max-width: 100%;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tnum { font-variant-numeric: tabular-nums; }
+    @media (max-width: 640px) { input, select, textarea { font-size: 16px !important; } }
+
+    :root {
+      --ink: #0F172A;
+      --slate: #475569;
+      --muted: #64748B;
+      --line: #E2E8F0;
+      --surface: #F8FAFC;
+      --orange: #FF6B1A;
+      --orange-soft: #FFF4EC;
+      --orange-border: rgba(255, 107, 26, 0.28);
+      --lavender-bg: #F3F0FF;
+      --lavender-ink: #6D28D9;
+      --night-bg: #0D1021;
+    }
+
+    /* Hyday-inspired Sky-Blue to Warm-Apricot Ambient Hero Gradient */
+    .hero-ambient {
+      background:
+        radial-gradient(48% 85% at 14% 18%, rgba(186, 230, 253, 0.56) 0%, rgba(186, 230, 253, 0) 70%),
+        radial-gradient(50% 85% at 86% 20%, rgba(254, 215, 170, 0.58) 0%, rgba(254, 215, 170, 0) 70%),
+        linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 100%);
+    }
+    .subhero-ambient {
+      background:
+        radial-gradient(45% 90% at 12% 0%, rgba(254, 215, 170, 0.40) 0%, transparent 68%),
+        radial-gradient(45% 90% at 88% 0%, rgba(233, 213, 255, 0.34) 0%, transparent 68%),
+        #FFFFFF;
+    }
+
+    /* Floating Pill Navigation */
+    .nav-pill {
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Editorial Cards */
+    .ed-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    @media (hover: hover) {
+      .ed-card:hover {
+        transform: translateY(-2px);
+        border-color: rgba(255, 107, 26, 0.45);
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+      }
+    }
+
+    /* Tilted Stationery Field Note Cards (Hyday Signature) */
+    .note-card {
+      transition: transform 0.22s cubic-bezier(.2,.8,.2,1), box-shadow 0.22s ease;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.07);
+    }
+    .note-cream { background: #FAF6EE; color: #0F172A; border: 1px solid #E9DFCC; }
+    .note-orange { background: #FF6B1A; color: #FFFFFF; border: 1px solid #EA580C; }
+    .note-obsidian { background: #111827; color: #F8FAFC; border: 1px solid #1F2937; }
+    .note-sand { background: #F3E8D8; color: #1E293B; border: 1px solid #E2D2BC; }
+    @media (hover: hover) {
+      .note-card:hover { transform: rotate(0deg) translateY(-4px) scale(1.01) !important; box-shadow: 0 18px 36px rgba(15, 23, 42, 0.13); z-index: 5; }
+    }
+
+    /* Hyday /docs Editorial Article Typography */
+    .doc-h2 {
+      font-size: 1.35rem; font-weight: 800; color: #0F172A; letter-spacing: -0.02em;
+      margin-top: 2.25rem; margin-bottom: 0.85rem; padding-top: 1.5rem;
+      border-top: 1px solid #E2E8F0; scroll-margin-top: 96px;
+    }
+    .doc-h2:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+    .doc-h3 {
+      font-size: 1.08rem; font-weight: 700; color: #0F172A; letter-spacing: -0.01em;
+      margin-top: 1.5rem; margin-bottom: 0.5rem; scroll-margin-top: 96px;
+    }
+    .doc-p { font-size: 1rem; line-height: 1.82; color: #334155; margin: 0.85rem 0; }
+    .text-ink { color: #0F172A; }
+    .doc-hr { border: none; border-top: 1px solid #E2E8F0; margin: 1.75rem 0; }
+    .doc-ul, .doc-ol { margin: 0.85rem 0; padding-left: 1.35rem; color: #334155; line-height: 1.8; font-size: 0.98rem; }
+    .doc-ul { list-style: disc; }
+    .doc-ol { list-style: decimal; }
+    .doc-ul li, .doc-ol li { margin: 0.42rem 0; }
+    .inline-pill {
+      display: inline-block;
+      background: var(--lavender-bg);
+      color: var(--lavender-ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84em;
+      font-weight: 600;
+      padding: 0.1rem 0.45rem;
+      border-radius: 0.4rem;
+      vertical-align: baseline;
+    }
+    .doc-code {
+      background: #0F172A;
+      color: #E2E8F0;
+      border-radius: 0.95rem;
+      padding: 1.15rem 1.3rem;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      line-height: 1.7;
+      margin: 1.25rem 0;
+    }
+    .doc-callout {
+      border-radius: 0.95rem;
+      padding: 1rem 1.2rem;
+      margin: 1.25rem 0;
+      border: 1px solid #E2E8F0;
+      background: #F8FAFC;
+    }
+    .doc-callout-tip { background: #FFF7F2; border-color: rgba(255, 107, 26, 0.25); }
+    .doc-callout-warning { background: #FEF2F2; border-color: rgba(225, 29, 72, 0.24); }
+    .doc-callout-kicker {
+      font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em;
+      color: var(--orange); margin-bottom: 0.35rem;
+    }
+    .doc-callout-warning .doc-callout-kicker { color: #E11D48; }
+    .doc-callout-body { font-size: 0.94rem; line-height: 1.75; color: #334155; }
+    .doc-table-wrap { width: 100%; overflow-x: auto; margin: 1.25rem 0; border-radius: 0.85rem; border: 1px solid #E2E8F0; }
+    .doc-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; text-align: left; }
+    .doc-table th { background: #F8FAFC; color: #0F172A; font-weight: 700; padding: 0.7rem 0.9rem; border-bottom: 1px solid #E2E8F0; white-space: nowrap; }
+    .doc-table td { padding: 0.7rem 0.9rem; color: #334155; border-bottom: 1px solid #F1F5F9; line-height: 1.65; vertical-align: top; }
+    .doc-table tr:last-child td { border-bottom: none; }
+
+    /* Hyday Right Sticky TOC & RELATED 2px Charcoal Top Bars */
+    .side-rule { border-top: 2px solid #0F172A; padding-top: 0.75rem; }
+    .toc-link { display: block; padding: 0.28rem 0; font-size: 0.82rem; line-height: 1.45; color: #64748B; transition: color 0.15s ease; }
+    .toc-link:hover { color: #0F172A; }
+    .toc-link.active { color: var(--orange); font-weight: 700; }
+
+    /* Starry Night-Sky Observatory Band */
+    .night-band {
+      background:
+        radial-gradient(60% 90% at 80% 20%, rgba(255, 107, 26, 0.16) 0%, transparent 65%),
+        radial-gradient(50% 80% at 15% 80%, rgba(99, 102, 241, 0.18) 0%, transparent 65%),
+        #0D1021;
+      color: #F8FAFC;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body>
+  <!-- Floating Pill Header (Hyday Signature) -->
+  <header class="fixed top-3 left-0 right-0 z-40 px-3 sm:px-5 pointer-events-none">
+    <div class="max-w-5xl mx-auto nav-pill rounded-full px-3 sm:px-4 h-13 sm:h-14 flex items-center justify-between gap-2 pointer-events-auto">
+      <!-- Brand -->
+      <a href="#/" class="flex items-center gap-2.5 min-w-0 shrink-0">
+        <img src="./assets/icon.svg" alt="Oscar Garden" class="w-8 h-8 rounded-lg shrink-0" />
+        <span class="text-sm sm:text-[15px] font-extrabold tracking-tight text-slate-900">Oscar Garden</span>
+      </a>
+
+      <!-- Center Nav (Desktop md+) -->
+      <nav id="desktopNav" class="hidden md:flex items-center gap-1 text-[13px] font-semibold"></nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="openSearch()" aria-label="搜尋知識庫" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200/80 transition-colors cursor-pointer">
+          <span id="hdrSearchIc"></span>
+          <span class="hidden sm:inline">搜尋</span>
+          <kbd class="hidden sm:inline font-mono text-[10px] px-1.5 py-0.5 rounded bg-white text-slate-500 border border-slate-200">⌘K</kbd>
+        </button>
+
+        <button id="hdrVaultBtn" onclick="handleVaultBtnClick()" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer"></button>
+
+        <a id="hdrLabLink" href="https://mamiruwang-lang.github.io/oscar-strategy-lab/" target="_blank" rel="noopener" class="hidden md:inline-flex items-center gap-1.5 pl-3.5 pr-1.5 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 transition-colors">
+          <span>練功房</span>
+          <span class="w-5 h-5 rounded-full bg-white text-slate-900 flex items-center justify-center" id="hdrLabArrow"></span>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="開啟選單" class="md:hidden w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-800 cursor-pointer"></button>
+      </div>
+    </div>
+
+    <!-- Mobile Floating Rounded Menu Overlay (Hyday Numbered Style: 01..05) -->
+    <div id="mobileMenuCard" class="hidden md:hidden max-w-5xl mx-auto mt-2.5 nav-pill rounded-3xl p-5 space-y-4 pointer-events-auto">
+      <div id="mobileMenuLinks" class="divide-y divide-slate-100"></div>
+      <div class="grid grid-cols-2 gap-2 pt-2">
+        <button id="mobVaultBtn" onclick="toggleMobileMenu(); handleVaultBtnClick();" class="px-3.5 py-2.5 rounded-full text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"></button>
+        <a href="https://mamiruwang-lang.github.io/oscar-strategy-lab/" target="_blank" rel="noopener" class="px-3.5 py-2.5 rounded-full text-xs font-bold bg-slate-900 text-white flex items-center justify-center gap-1.5">
+          <span>練功房</span>
+          <span id="mobLabArrow"></span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dynamic Main Mount -->
+  <main id="appMain" class="min-h-screen pt-20 sm:pt-24"></main>
+
+  <!-- Hyday-Style 4-Column Editorial Footer -->
+  <footer class="border-t border-slate-200 bg-white mt-20">
+    <div class="max-w-5xl mx-auto px-5 py-14 grid grid-cols-2 md:grid-cols-12 gap-8 text-xs">
+      <div class="col-span-2 md:col-span-4 space-y-3">
+        <div class="flex items-center gap-2.5">
+          <img src="./assets/icon.svg" alt="Oscar Garden" class="w-7 h-7 rounded-lg" />
+          <span class="text-sm font-extrabold text-slate-900">Oscar Garden</span>
+        </div>
+        <p class="text-slate-500 leading-relaxed max-w-xs">
+          Oscar 的個人思維書房與跨學科知識花園。以心理與認知驅動為底層，持續沉澱可複利的商業、市場、組織與人生決策模型。
+        </p>
+        <div class="text-[11px] text-slate-400 font-mono">© 2026 Oscar Garden · Think. Distill. Compound.</div>
+      </div>
+
+      <div class="md:col-span-2 space-y-2.5">
+        <div class="font-bold text-slate-900 uppercase tracking-wider text-[11px]">探索書房</div>
+        <ul class="space-y-2 text-slate-500">
+          <li><a href="#/" class="hover:text-[#FF6B1A]">首頁總覽</a></li>
+          <li><a href="#/essays" class="hover:text-[#FF6B1A]">深度長文</a></li>
+          <li><a href="#/models" class="hover:text-[#FF6B1A]">思維模型庫</a></li>
+          <li><a href="#/notes" class="hover:text-[#FF6B1A]">靈感紙卡牆</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-3 space-y-2.5">
+        <div class="font-bold text-slate-900 uppercase tracking-wider text-[11px]">代表長文</div>
+        <ul class="space-y-2 text-slate-500">
+          <li><a href="#/essay/why-190-mental-models-os" class="hover:text-[#FF6B1A]">190 思維作業系統宣言</a></li>
+          <li><a href="#/essay/asi-trends-and-personal-leverage" class="hover:text-[#FF6B1A]">ASI 趨勢與高槓桿變現</a></li>
+          <li><a href="#/essay/partners-and-workplace-cold-realism" class="hover:text-[#FF6B1A]">合夥與職場冷酷實然</a></li>
+          <li><a href="#/essay/redecoding-fate-luck-fengshui" class="hover:text-[#FF6B1A]">系統論重解一命二運三風水</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-3 space-y-2.5">
+        <div class="font-bold text-slate-900 uppercase tracking-wider text-[11px]">空間與工具</div>
+        <ul class="space-y-2 text-slate-500">
+          <li><a href="#/about" class="hover:text-[#FF6B1A]">關於書房與此刻（Now）</a></li>
+          <li><button onclick="openSearch()" class="hover:text-[#FF6B1A] cursor-pointer">全站即時搜尋（⌘K）</button></li>
+          <li><button onclick="handleVaultBtnClick()" class="hover:text-[#FF6B1A] cursor-pointer">私密書房（AES-GCM 加密）</button></li>
+          <li><a href="https://mamiruwang-lang.github.io/oscar-strategy-lab/" target="_blank" rel="noopener" class="hover:text-[#FF6B1A]">前往暗黑戰情練功房 ↗</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Global ⌘K Search Modal -->
+  <div id="searchModal" onclick="if(event.target===this) closeSearch()" class="fixed inset-0 z-50 hidden items-start justify-center pt-16 sm:pt-24 px-4" style="background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(6px);">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-2xl w-full overflow-hidden">
+      <div class="px-4 py-3.5 border-b border-slate-200 flex items-center gap-3">
+        <span class="text-slate-400" id="smSearchIc"></span>
+        <input id="searchInput" oninput="renderSearchResults(this.value)" placeholder="搜尋深度長文、思維模型、東方心法、靈感紙卡..." class="flex-1 outline-none text-sm text-slate-900 placeholder:text-slate-400" />
+        <button onclick="closeSearch()" aria-label="關閉搜尋" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500 cursor-pointer" id="smCloseIc"></button>
+      </div>
+      <div id="searchResults" class="max-h-[60vh] overflow-y-auto p-2.5 space-y-1"></div>
+      <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+        <span id="searchScopeHint">目前搜尋範圍：公開長文＋30 條精選模型＋10 張靈感紙卡</span>
+        <span class="font-mono hidden sm:inline">ESC 關閉</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Field Note Reader Modal (Expanded Paper Card) -->
+  <div id="noteModal" onclick="if(event.target===this) closeNoteModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: rgba(15, 23, 42, 0.50); backdrop-filter: blur(8px);">
+    <div id="noteModalCard" class="max-w-lg w-full rounded-3xl p-7 sm:p-8 space-y-5 shadow-2xl relative"></div>
+  </div>
+
+  <!-- Real Web Crypto AES-256-GCM Private Vault Unlock Modal -->
+  <div id="vaultModal" onclick="if(event.target===this) closeVaultModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: rgba(15, 23, 42, 0.52); backdrop-filter: blur(8px);">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-md w-full p-6 sm:p-7 space-y-5">
+      <div class="flex items-start justify-between gap-3">
+        <div class="space-y-1">
+          <div class="text-[11px] font-extrabold tracking-widest uppercase text-[#FF6B1A]">PRIVATE VAULT · AES-256-GCM</div>
+          <h3 class="text-lg font-extrabold text-slate-900">解鎖 Oscar 私密書房</h3>
+        </div>
+        <button onclick="closeVaultModal()" aria-label="關閉" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 cursor-pointer" id="vmCloseIc"></button>
+      </div>
+
+      <p class="text-xs leading-relaxed text-slate-600">
+        輸入專屬 PIN 碼，於瀏覽器本機即時解密 <code class="inline-pill">vault.enc.json</code>，解鎖全 190 條完整思維模型庫、12 條 OS 防呆補丁、14 號想法庫與 90 集台灣神經女聲頁內隨聽導讀。
+      </p>
+
+      <form onsubmit="event.preventDefault(); submitVaultPin();" class="space-y-3">
+        <input id="vaultPinInput" type="password" inputmode="numeric" autocomplete="off" placeholder="請輸入專屬 PIN 碼" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-center font-mono tracking-[0.35em] text-base font-bold text-slate-900 outline-none focus:border-[#FF6B1A] focus:bg-white transition-colors" />
+        <div id="vaultError" class="hidden text-xs font-semibold text-rose-600 text-center"></div>
+        <button id="vaultSubmitBtn" type="submit" class="w-full py-3 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold tracking-wide transition-colors cursor-pointer">
+          本機解密並進入私密書房
+        </button>
+      </form>
+
+      <div class="text-[11px] text-slate-400 text-center">
+        PBKDF2-SHA256 (200,000 次迭代) · 密碼僅留存本次瀏覽工作階段，關閉分頁即自動上鎖
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-full bg-slate-900 text-white text-xs font-semibold shadow-xl"></div>
+
+<script>
+// ============================================================
+// 1. UNIFIED ARCHITECTURAL GEOMETRIC SVG ICONS (1.6px, ZERO EMOJIS)
+// ============================================================
+const IC = {
+  search: '<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
+  arrowUR: '<line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>',
+  arrowL: '<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>',
+  arrowR: '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
+  lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  unlock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>',
+  menu: '<line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/>',
+  close: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+  book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+  compass: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+  layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+  note: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+  play: '<polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none"/>',
+  pause: '<rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/>',
+  wave: '<path d="M2 12h2M6 8v8M10 4v16M14 7v10M18 9v6M22 12h-2"/>',
+  check: '<polyline points="20 6 9 17 4 12"/>'
+};
+function ic(name, sz = 15, cls = "") {
+  return `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 ${cls}" aria-hidden="true">${IC[name] || ""}</svg>`;
+}
+
+// Bespoke Kinfolk / Notion Architectural Line-Art Illustrations (Charcoal + Tangerine)
+function svgAstrolabe() {
+  return `<svg viewBox="0 0 260 220" class="w-full max-w-[260px] h-auto" fill="none" aria-hidden="true">
+    <circle cx="130" cy="110" r="88" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" stroke-dasharray="3 5"/>
+    <circle cx="130" cy="110" r="64" stroke="rgba(255,255,255,0.28)" stroke-width="1.3"/>
+    <circle cx="130" cy="110" r="36" stroke="#FF6B1A" stroke-width="1.5"/>
+    <ellipse cx="130" cy="110" rx="88" ry="28" transform="rotate(-24 130 110)" stroke="rgba(255,255,255,0.24)" stroke-width="1.2"/>
+    <ellipse cx="130" cy="110" rx="88" ry="28" transform="rotate(28 130 110)" stroke="rgba(255,107,26,0.45)" stroke-width="1.2"/>
+    <line x1="130" y1="12" x2="130" y2="208" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+    <line x1="22" y1="110" x2="238" y2="110" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+    <polygon points="130,86 154,110 130,134 106,110" stroke="#FFFFFF" stroke-width="1.4"/>
+    <circle cx="130" cy="110" r="5" fill="#FF6B1A"/>
+    <circle cx="185" cy="72" r="4" fill="#FFFFFF"/>
+    <circle cx="72" cy="146" r="3.5" fill="#FF6B1A"/>
+    <circle cx="48" cy="48" r="1.5" fill="rgba(255,255,255,0.6)"/>
+    <circle cx="218" cy="42" r="1.8" fill="rgba(255,255,255,0.5)"/>
+    <circle cx="222" cy="172" r="1.5" fill="rgba(255,107,26,0.8)"/>
+    <circle cx="40" cy="182" r="1.5" fill="rgba(255,255,255,0.4)"/>
+  </svg>`;
+}
+
+function svgBookplate() {
+  return `<svg viewBox="0 0 180 180" class="w-36 h-36" fill="none" aria-hidden="true">
+    <rect x="14" y="14" width="152" height="152" rx="24" stroke="#0F172A" stroke-width="1.4"/>
+    <rect x="24" y="24" width="132" height="132" rx="16" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <circle cx="90" cy="84" r="36" stroke="#0F172A" stroke-width="1.5"/>
+    <circle cx="90" cy="84" r="18" stroke="#FF6B1A" stroke-width="1.5"/>
+    <line x1="90" y1="36" x2="90" y2="132" stroke="#0F172A" stroke-width="1.2"/>
+    <line x1="42" y1="84" x2="138" y2="84" stroke="#0F172A" stroke-width="1.2"/>
+    <circle cx="90" cy="84" r="4" fill="#FF6B1A"/>
+    <text x="90" y="146" text-anchor="middle" fill="#64748B" font-family="ui-monospace,monospace" font-size="9" letter-spacing="2.5">EX LIBRIS · OSCAR</text>
+  </svg>`;
+}
+
+// ============================================================
+// 2. APPLICATION STATE & DATA LOADING
+// ============================================================
+const G = {
+  pub: null,
+  vault: null, // decrypted private vault when PIN unlocked
+  allModels: [],
+  modelMap: {},
+  domainMap: {},
+  essayMap: {},
+  modelFilterDomain: "ALL",
+  modelSearch: "",
+  mobileMenuOpen: false,
+  tocObserver: null
+};
+
+function esc(s) { return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function fmtRich(s) { return esc(s).replace(/`([^`]+)`/g, '<code class="inline-pill">$1</code>').replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-ink">$1</strong>'); }
+function padId(n) { return n >= 100 ? String(n) : String(n).padStart(2, "0"); }
+
+let toastT = null;
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.remove("hidden");
+  clearTimeout(toastT);
+  toastT = setTimeout(() => el.classList.add("hidden"), 2200);
+}
+
+function rebuildModelIndex() {
+  const base = G.pub ? G.pub.models : [];
+  const priv = G.vault ? G.vault.models : [];
+  G.allModels = [...base, ...priv].sort((a, b) => a.id - b.id);
+  G.modelMap = Object.fromEntries(G.allModels.map(m => [m.id, m]));
+  G.domainMap = Object.fromEntries((G.pub ? G.pub.domains : []).map(d => [d.id, d]));
+  G.essayMap = Object.fromEntries((G.pub ? G.pub.essays : []).map(e => [e.slug, e]));
+}
+
+// ============================================================
+// 3. REAL WEB CRYPTO AES-256-GCM DECRYPTION (PBKDF2-SHA256 200k)
+// ============================================================
+function b64ToBytes(b64) {
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+async function decryptVaultWithPin(pin) {
+  const resp = await fetch("./data/vault.enc.json");
+  if (!resp.ok) throw new Error("無法讀取加密資料檔");
+  const enc = await resp.json();
+  const keyMat = await crypto.subtle.importKey("raw", new TextEncoder().encode(pin), "PBKDF2", false, ["deriveKey"]);
+  const aesKey = await crypto.subtle.deriveKey(
+    { name: "PBKDF2", salt: b64ToBytes(enc.salt), iterations: enc.iter || 200000, hash: "SHA-256" },
+    keyMat,
+    { name: "AES-GCM", length: 256 },
+    false,
+    ["decrypt"]
+  );
+  const plainBuf = await crypto.subtle.decrypt(
+    { name: "AES-GCM", iv: b64ToBytes(enc.iv) },
+    aesKey,
+    b64ToBytes(enc.data)
+  );
+  return JSON.parse(new TextDecoder().decode(plainBuf));
+}
+
+function openVaultModal() {
+  const err = document.getElementById("vaultError");
+  err.classList.add("hidden");
+  document.getElementById("vaultPinInput").value = "";
+  const m = document.getElementById("vaultModal");
+  m.classList.remove("hidden"); m.classList.add("flex");
+  setTimeout(() => document.getElementById("vaultPinInput").focus(), 60);
+}
+function closeVaultModal() {
+  const m = document.getElementById("vaultModal");
+  m.classList.add("hidden"); m.classList.remove("flex");
+}
+function handleVaultBtnClick() {
+  if (G.vault) location.hash = "#/vault";
+  else openVaultModal();
+}
+async function submitVaultPin() {
+  const pin = document.getElementById("vaultPinInput").value.trim();
+  const err = document.getElementById("vaultError");
+  const btn = document.getElementById("vaultSubmitBtn");
+  if (!pin) { err.textContent = "請輸入 PIN 碼"; err.classList.remove("hidden"); return; }
+  btn.disabled = true; btn.textContent = "正在驗證與本機解密...";
+  err.classList.add("hidden");
+  try {
+    const data = await decryptVaultWithPin(pin);
+    G.vault = data;
+    try { sessionStorage.setItem("oscar_garden_pin", pin); } catch (_) {}
+    rebuildModelIndex();
+    closeVaultModal();
+    updateNavChrome();
+    showToast("已解鎖私密書房：全 190 條模型、12 防呆補丁與 90 集語音就緒");
+    if (location.hash === "#/vault") route();
+    else location.hash = "#/vault";
+  } catch (_) {
+    err.textContent = "PIN 碼錯誤或解密失敗，請重新確認";
+    err.classList.remove("hidden");
+  } finally {
+    btn.disabled = false; btn.textContent = "本機解密並進入私密書房";
+  }
+}
+function lockVault() {
+  G.vault = null;
+  try { sessionStorage.removeItem("oscar_garden_pin"); } catch (_) {}
+  rebuildModelIndex();
+  updateNavChrome();
+  showToast("私密書房已重新上鎖");
+  if (location.hash === "#/vault") location.hash = "#/";
+  else route();
+}
+
+// ============================================================
+// 4. FLOATING PILL NAVIGATION & MOBILE MENU
+// ============================================================
+const NAV_ITEMS = [
+  { no: "01", key: "home", label: "首頁", href: "#/" },
+  { no: "02", key: "essays", label: "深度長文", href: "#/essays" },
+  { no: "03", key: "models", label: "思維模型", href: "#/models" },
+  { no: "04", key: "notes", label: "靈感紙卡", href: "#/notes" },
+  { no: "05", key: "about", label: "關於", href: "#/about" }
+];
+
+function getActiveNavKey() {
+  const h = location.hash || "#/";
+  if (h.startsWith("#/essay")) return "essays";
+  if (h.startsWith("#/model")) return "models";
+  if (h.startsWith("#/notes")) return "notes";
+  if (h.startsWith("#/about")) return "about";
+  if (h.startsWith("#/vault")) return "vault";
+  return "home";
+}
+
+function updateNavChrome() {
+  const actKey = getActiveNavKey();
+  document.getElementById("desktopNav").innerHTML = NAV_ITEMS.map(it => {
+    const act = actKey === it.key;
+    return `<a href="${it.href}" class="px-3 py-1.5 rounded-full transition-colors ${act ? 'text-[#FF6B1A] bg-[#FFF4EC]' : 'text-slate-600 hover:text-slate-900'}">${it.label}</a>`;
+  }).join("");
+
+  document.getElementById("mobileMenuLinks").innerHTML = NAV_ITEMS.map(it => {
+    const act = actKey === it.key;
+    return `<a href="${it.href}" onclick="closeMobileMenu()" class="flex items-center justify-between py-3 text-sm font-bold ${act ? 'text-[#FF6B1A]' : 'text-slate-800'}">
+      <span><span class="font-mono text-xs mr-3 text-slate-400">${it.no}</span>${it.label}</span>
+      <span class="text-slate-400">${ic("arrowUR", 14)}</span>
+    </a>`;
+  }).join("");
+
+  const unlocked = !!G.vault;
+  const vb = document.getElementById("hdrVaultBtn");
+  vb.className = unlocked
+    ? "hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 cursor-pointer"
+    : "hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#FFF4EC] text-[#FF6B1A] border border-[#FF6B1A]/25 hover:bg-[#FFEDD5] cursor-pointer";
+  vb.innerHTML = `${ic(unlocked ? "unlock" : "lock", 13)}<span>${unlocked ? "私密書房 · 190" : "私密書房"}</span>`;
+
+  const mv = document.getElementById("mobVaultBtn");
+  mv.className = unlocked
+    ? "px-3.5 py-2.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center gap-1.5 cursor-pointer"
+    : "px-3.5 py-2.5 rounded-full text-xs font-bold bg-[#FFF4EC] text-[#FF6B1A] border border-[#FF6B1A]/25 flex items-center justify-center gap-1.5 cursor-pointer";
+  mv.innerHTML = `${ic(unlocked ? "unlock" : "lock", 13)}<span>${unlocked ? "私密書房 · 190" : "解鎖私密書房"}</span>`;
+
+  const sh = document.getElementById("searchScopeHint");
+  if (sh) sh.textContent = unlocked
+    ? "已解鎖全庫：4 篇長文＋全 190 條思維模型＋12 防呆補丁＋10 張靈感紙卡"
+    : "目前搜尋範圍：公開長文＋30 條精選模型＋10 張靈感紙卡（解鎖 PIN 可搜全 190 條）";
+}
+
+function toggleMobileMenu() {
+  G.mobileMenuOpen = !G.mobileMenuOpen;
+  document.getElementById("mobileMenuCard").classList.toggle("hidden", !G.mobileMenuOpen);
+  document.getElementById("mobileMenuBtn").innerHTML = ic(G.mobileMenuOpen ? "close" : "menu", 17);
+}
+function closeMobileMenu() {
+  G.mobileMenuOpen = false;
+  document.getElementById("mobileMenuCard").classList.add("hidden");
+  document.getElementById("mobileMenuBtn").innerHTML = ic("menu", 17);
+}
+
+// ============================================================
+// 5. GLOBAL ⌘K SEARCH MODAL
+// ============================================================
+function openSearch() {
+  closeMobileMenu();
+  const m = document.getElementById("searchModal");
+  m.classList.remove("hidden"); m.classList.add("flex");
+  const inp = document.getElementById("searchInput");
+  inp.value = "";
+  renderSearchResults("");
+  setTimeout(() => inp.focus(), 40);
+}
+function closeSearch() {
+  const m = document.getElementById("searchModal");
+  m.classList.add("hidden"); m.classList.remove("flex");
+}
+function renderSearchResults(q) {
+  const kw = q.trim().toLowerCase();
+  const items = [];
+
+  (G.pub.essays || []).forEach(e => {
+    if (!kw || [e.title, e.subtitle, e.category, e.plain].join(" ").toLowerCase().includes(kw)) {
+      items.push({ type: "長文", badge: e.category, title: e.title, sub: e.subtitle, href: `#/essay/${e.slug}` });
+    }
+  });
+  G.allModels.forEach(m => {
+    if (!kw || ["#" + padId(m.id), m.name, m.en, m.core, m.east, m.example, m.trap].join(" ").toLowerCase().includes(kw)) {
+      items.push({ type: "模型", badge: `#${padId(m.id)}`, title: m.name, sub: m.core, href: `#/model/${m.id}` });
+    }
+  });
+  (G.pub.fieldNotes || []).forEach((n, idx) => {
+    if (!kw || [n.title, n.quote, n.context, n.tag].join(" ").toLowerCase().includes(kw)) {
+      items.push({ type: "紙卡", badge: n.no, title: n.title, sub: n.quote, noteIdx: idx });
+    }
+  });
+  if (G.vault && G.vault.patches) {
+    G.vault.patches.forEach(p => {
+      if (!kw || [p.title, p.trigger, p.action, p.models].join(" ").toLowerCase().includes(kw)) {
+        items.push({ type: "補丁", badge: `Patch #${p.id}`, title: p.title, sub: p.action, href: "#/vault" });
+      }
+    });
+  }
+
+  const wrap = document.getElementById("searchResults");
+  const slice = kw ? items.slice(0, 20) : items.slice(0, 10);
+  if (!slice.length) {
+    wrap.innerHTML = `<div class="py-10 text-center text-xs text-slate-400">查無符合「${esc(q)}」的條目，試試搜尋：股權、ASI、背鍋、反身性、安全邊際</div>`;
+    return;
+  }
+  wrap.innerHTML = slice.map(it => {
+    const onclick = it.noteIdx !== undefined
+      ? `closeSearch(); openNoteModal(${it.noteIdx});`
+      : `closeSearch(); location.hash='${it.href}';`;
+    return `<button onclick="${onclick}" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-slate-50 flex items-start justify-between gap-3 transition-colors cursor-pointer">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-[#FFF4EC] text-[#FF6B1A] font-mono">${esc(it.badge)}</span>
+          <span class="text-sm font-bold text-slate-900 truncate">${esc(it.title)}</span>
+        </div>
+        <p class="text-xs text-slate-500 line-clamp-1 mt-0.5">${esc(it.sub)}</p>
+      </div>
+      <span class="text-[11px] font-medium text-slate-400 shrink-0 pt-0.5">${it.type}</span>
+    </button>`;
+  }).join("");
+}
+
+// ============================================================
+// 6. FIELD NOTE PAPER CARD MODAL
+// ============================================================
+function openNoteModal(idx) {
+  const n = G.pub.fieldNotes[idx];
+  if (!n) return;
+  const clsMap = { cream: "note-cream", orange: "note-orange", obsidian: "note-obsidian", sand: "note-sand" };
+  const isDark = n.style === "obsidian" || n.style === "orange";
+  const card = document.getElementById("noteModalCard");
+  card.className = `max-w-lg w-full rounded-3xl p-7 sm:p-8 space-y-5 shadow-2xl relative ${clsMap[n.style] || "note-cream"}`;
+  const links = (n.models || []).map(id => {
+    const m = G.modelMap[id];
+    const lbl = m ? `#${padId(id)} ${m.name}` : `#${padId(id)}（私密書房）`;
+    const act = m ? `closeNoteModal(); location.hash='#/model/${id}';` : `closeNoteModal(); openVaultModal();`;
+    return `<button onclick="${act}" class="px-2.5 py-1 rounded-full text-xs font-semibold cursor-pointer ${isDark ? 'bg-white/15 text-white hover:bg-white/25' : 'bg-white/90 text-slate-800 border border-slate-200/80 hover:border-[#FF6B1A]'}">${esc(lbl)}</button>`;
+  }).join("");
+
+  card.innerHTML = `
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-2 text-xs font-mono font-bold tracking-wider uppercase ${isDark ? 'text-white/75' : 'text-[#FF6B1A]'}">
+        <span>OSCAR ${esc(n.no)}</span><span>·</span><span>${esc(n.tag)}</span>
+      </div>
+      <button onclick="closeNoteModal()" aria-label="關閉" class="w-8 h-8 rounded-full flex items-center justify-center cursor-pointer ${isDark ? 'bg-white/15 text-white' : 'bg-black/5 text-slate-700'}">${ic("close", 15)}</button>
+    </div>
+    <h3 class="text-xl font-extrabold tracking-tight">${esc(n.title)}</h3>
+    <blockquote class="text-base sm:text-lg font-semibold leading-relaxed ${isDark ? 'text-white' : 'text-slate-900'}">「${esc(n.quote)}」</blockquote>
+    <p class="text-sm leading-relaxed ${isDark ? 'text-white/80' : 'text-slate-600'}">${esc(n.context)}</p>
+    <div class="pt-3 border-t ${isDark ? 'border-white/15' : 'border-black/10'} space-y-2">
+      <div class="text-[11px] font-bold uppercase tracking-wider ${isDark ? 'text-white/60' : 'text-slate-400'}">關聯思維模型</div>
+      <div class="flex flex-wrap gap-1.5">${links}</div>
+    </div>`;
+  const ov = document.getElementById("noteModal");
+  ov.classList.remove("hidden"); ov.classList.add("flex");
+}
+function closeNoteModal() {
+  const ov = document.getElementById("noteModal");
+  ov.classList.add("hidden"); ov.classList.remove("flex");
+}
+
+// ============================================================
+// 7. VIEWS: HOME, ESSAYS, MODELS, NOTES, ABOUT, VAULT, SINGLE DOC READER
+// ============================================================
+function renderHome() {
+  const pub = G.pub;
+  const unlocked = !!G.vault;
+  const rotates = ["-1.4deg", "1.1deg", "-0.8deg", "1.4deg", "-1.1deg", "0.9deg", "-1.3deg", "1.0deg", "-0.7deg", "1.2deg"];
+  const clsMap = { cream: "note-cream", orange: "note-orange", obsidian: "note-obsidian", sand: "note-sand" };
+
+  return `
+    <!-- HERO (Hyday Sky-Blue to Warm-Apricot Editorial Canvas) -->
+    <section class="hero-ambient -mt-20 sm:-mt-24 pt-28 sm:pt-36 pb-16 sm:pb-20 px-4 border-b border-slate-100">
+      <div class="max-w-4xl mx-auto text-center space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/85 border border-slate-200/80 text-xs font-extrabold tracking-widest uppercase text-[#FF6B1A] shadow-xs">
+          <span>THINK. DISTILL. COMPOUND.</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.18]">
+          建構清晰決策的<span class="text-[#FF6B1A]">個人思維書房</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+          這是一座持續生長的跨學科知識花園。我以心理與認知驅動為底層，將 190 條商業、市場、賽局、合夥與東方古典智慧蒸餾成能立刻介入現實判斷的活體筆記。
+        </p>
+
+        <!-- Inline Hero ⌘K Search Bar -->
+        <div class="max-w-xl mx-auto pt-1">
+          <button onclick="openSearch()" class="w-full bg-white/95 hover:bg-white rounded-full px-5 py-3.5 border border-slate-200 shadow-md flex items-center justify-between gap-3 text-left transition-all cursor-pointer group">
+            <span class="flex items-center gap-3 text-sm text-slate-400 group-hover:text-slate-600 truncate">
+              <span class="text-slate-500">${ic("search", 16)}</span>
+              <span>快速搜尋長文、思維模型、合夥股權、ASI 趨勢...</span>
+            </span>
+            <kbd class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-slate-100 text-slate-500 border border-slate-200 shrink-0">⌘K</kbd>
+          </button>
+        </div>
+
+        <!-- Dual Pill CTAs -->
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+          <a href="#/essay/why-190-mental-models-os" class="inline-flex items-center gap-2.5 pl-5 pr-2 py-2.5 rounded-full bg-slate-900 text-white text-sm font-bold hover:bg-slate-800 transition-colors shadow-sm">
+            <span>從創站宣言開始閱讀</span>
+            <span class="w-6 h-6 rounded-full bg-white text-slate-900 flex items-center justify-center">${ic("arrowUR", 13)}</span>
+          </a>
+          <a href="#/notes" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200/80 text-slate-800 text-sm font-bold transition-colors">
+            <span>瀏覽靈感紙卡牆</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-5 space-y-20 pt-14">
+      <!-- 01 ESSAYS -->
+      <section class="space-y-6">
+        <div class="flex items-end justify-between gap-4 border-b border-slate-200 pb-4">
+          <div>
+            <div class="text-xs font-extrabold tracking-widest uppercase text-[#FF6B1A]">01 · ESSAYS</div>
+            <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 mt-1">鎮館深度長文</h2>
+          </div>
+          <a href="#/essays" class="text-xs font-bold text-slate-500 hover:text-[#FF6B1A] flex items-center gap-1 shrink-0"><span>全部長文</span>${ic("arrowUR", 13)}</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          ${pub.essays.map(e => `
+            <a href="#/essay/${e.slug}" class="ed-card rounded-2xl p-6 flex flex-col justify-between gap-4 group">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="text-[11px] font-extrabold tracking-widest uppercase text-[#FF6B1A]">${esc(e.category)}</span>
+                    <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-semibold">${esc(e.stage)}</span>
+                  </div>
+                  <span class="text-slate-400 group-hover:text-[#FF6B1A] transition-colors">${ic("arrowUR", 16)}</span>
+                </div>
+                <h3 class="text-lg font-extrabold tracking-tight text-slate-900 leading-snug group-hover:text-[#FF6B1A] transition-colors">${esc(e.title)}</h3>
+                <p class="text-sm text-slate-600 leading-relaxed line-clamp-2">${esc(e.subtitle)}</p>
+              </div>
+              <div class="flex items-center justify-between text-xs text-slate-400 pt-3 border-t border-slate-100 font-mono">
+                <span>${esc(e.date)}</span>
+                <span>閱讀約 ${esc(e.readTime)}</span>
+              </div>
+            </a>`).join("")}
+        </div>
+      </section>
+
+      <!-- 02 CURATED MODELS (Hyday /docs 4-Section Editorial Grid) -->
+      <section class="space-y-8">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-4">
+          <div>
+            <div class="text-xs font-extrabold tracking-widest uppercase text-[#FF6B1A]">02 · MENTAL MODELS</div>
+            <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 mt-1">${unlocked ? "完整 190 條思維模型庫（已解鎖）" : "精選 30 條公開招牌模型"}</h2>
+            <p class="text-sm text-slate-500 mt-1">每條模型皆為雙欄閱讀頁，附實戰範例、東方雙軌心法、關鍵必問句與失效邊界。</p>
+          </div>
+          <a href="#/models" class="text-xs font-bold text-slate-500 hover:text-[#FF6B1A] flex items-center gap-1 shrink-0"><span>進入完整索引</span>${ic("arrowUR", 13)}</a>
+        </div>
+
+        <div class="space-y-10">
+          ${pub.publicGroups.map(gr => `
+            <div class="space-y-3.5">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <div class="flex items-baseline gap-2.5">
+                  <span class="text-[11px] font-extrabold tracking-widest uppercase text-[#FF6B1A] font-mono">${esc(gr.eyebrow)}</span>
+                  <h3 class="text-base font-extrabold text-slate-900">${esc(gr.title)}</h3>
+                </div>
+                <span class="text-xs text-slate-500">${esc(gr.desc)}</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                ${gr.ids.map(id => {
+                  const m = G.modelMap[id];
+                  return `<a href="#/model/${m.id}" class="ed-card rounded-2xl p-4.5 flex flex-col justify-between gap-2.5 group">
+                    <div class="space-y-1.5">
+                      <div class="flex items-center justify-between text-[11px] font-mono font-bold">
+                        <span class="text-[#FF6B1A]">MODEL #${padId(m.id)}</span>
+                        <span class="text-slate-300 group-hover:text-[#FF6B1A] transition-colors">${ic("arrowUR", 14)}</span>
+                      </div>
+                      <h4 class="text-sm font-extrabold text-slate-900 group-hover:text-[#FF6B1A] transition-colors">${esc(m.name)}</h4>
+                      <p class="text-xs text-slate-500 leading-relaxed line-clamp-2">${esc(m.core)}</p>
+                    </div>
+                  </a>`;
+                }).join("")}
+              </div>
+            </div>`).join("")}
+        </div>
+
+        ${!unlocked ? `
+          <div class="rounded-2xl bg-[#FFF7F2] border border-[#FF6B1A]/25 p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+            <div class="space-y-1 max-w-xl">
+              <div class="flex items-center gap-2 text-xs font-extrabold text-[#FF6B1A]">${ic("lock", 14)}<span>PRIVATE VAULT · 還有 160 條完整戰術卡與 90 集語音</span></div>
+              <p class="text-sm text-slate-700">私密書房採 AES-256-GCM 加密封存其餘 160 條模型、12 條個人 OS 防呆補丁、14 號想法庫與台灣女聲頁內隨聽導讀。</p>
+            </div>
+            <button onclick="openVaultModal()" class="px-5 py-2.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shrink-0 cursor-pointer">輸入 PIN 解鎖私密書房</button>
+          </div>` : ""}
+      </section>
+
+      <!-- 03 FIELD NOTES (Hyday Tilted Stationery Note Wall) -->
+      <section class="space-y-6">
+        <div class="flex items-end justify-between gap-4 border-b border-slate-200 pb-4">
+          <div>
+            <div class="text-xs font-extrabold tracking-widest uppercase text-[#FF6B1A]">03 · FIELD NOTES</div>
+            <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 mt-1">靈感紙卡牆</h2>
+            <p class="text-sm text-slate-500 mt-1">把反覆驗證過的高密度原則寫在手邊紙卡上。點擊任意紙卡展開完整脈絡與關聯模型。</p>
+          </div>
+          <a href="#/notes" class="text-xs font-bold text-slate-500 hover:text-[#FF6B1A] flex items-center gap-1 shrink-0"><span>看全部 10 張</span>${ic("arrowUR", 13)}</a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 py-2">
+          ${pub.fieldNotes.slice(0, 6).map((n, idx) => {
+            const isDark = n.style === "obsidian" || n.style === "orange";
+            return `<button onclick="openNoteModal(${idx})" style="transform: rotate(${rotates[idx]});" class="note-card ${clsMap[n.style]} rounded-2xl p-6 text-left flex flex-col justify-between gap-4 cursor-pointer">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between text-[11px] font-mono font-bold uppercase tracking-wider ${isDark ? 'text-white/75' : 'text-[#FF6B1A]'}">
+                  <span>OSCAR ${esc(n.no)}</span><span>${esc(n.tag)}</span>
+                </div>
+                <h3 class="text-base font-extrabold leading-snug">${esc(n.title)}</h3>
+                <p class="text-sm leading-relaxed ${isDark ? 'text-white/90' : 'text-slate-700'}">「${esc(n.quote)}」</p>
+              </div>
+              <div class="text-[11px] font-mono ${isDark ? 'text-white/65' : 'text-slate-400'}">點擊看完整脈絡 →</div>
+            </button>`;
+          }).join("")}
+        </div>
+      </section>
+
+      <!-- 04 GARDEN GROWTH (Hyday Deep Starry Night-Sky Observatory Band) -->
+      <section class="night-band rounded-3xl p-7 sm:p-11 overflow-hidden relative">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-7 space-y-5">
+            <div class="text-xs font-mono font-bold tracking-widest uppercase text-[#FF6B1A]">GARDEN OBSERVATORY · LIVING SYSTEM</div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug text-white">
+              像種花園一樣，讓思考隨著時間持續複利生長
+            </h2>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              這座書房不追求一次性定稿，而是每次實戰復盤後持續迭代的活體系統。底層 100 條不可變核心永不搖擺，外圍持續長出財富變現、市場心理、合夥職場與長文思考。
+            </p>
+
+            <!-- Segmented Growth Bar -->
+            <div class="space-y-2 pt-1">
+              <div class="flex items-center justify-between text-xs font-mono">
+                <span class="text-slate-400">SYSTEM MATURITY · V3 → V4 GARDEN</span>
+                <span class="text-[#FF6B1A] font-bold tnum">190 / 200 SEEDS</span>
+              </div>
+              <div class="grid grid-cols-20 gap-1">
+                ${Array.from({length: 20}, (_, i) => `<div class="h-2.5 rounded-xs ${i < 19 ? 'bg-[#FF6B1A]' : 'bg-white/15'}"></div>`).join("")}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+              ${[["190","思維模型"],["4","鎮館長文"],["90","台灣女聲 MP3"],["12","OS 防呆補丁"]].map(([v,l]) => `
+                <div class="rounded-xl bg-white/5 border border-white/10 p-3">
+                  <div class="text-xl font-extrabold font-mono tnum text-white">${v}</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">${l}</div>
+                </div>`).join("")}
+            </div>
+          </div>
+
+          <div class="md:col-span-5 flex flex-col items-center justify-center gap-4">
+            ${svgAstrolabe()}
+            <div class="text-center text-xs text-slate-400 font-mono">NOW: ASI 槓桿變現 · 組織合夥博弈 · 數位花園</div>
+          </div>
+        </div>
+      </section>
+    </div>`;
+}
+
+function renderEssaysIndex() {
+  return `
+    <div class="subhero-ambient -mt-20 sm:-mt-24 pt-28 sm:pt-32 pb-10 px-4 border-b border-slate-100">
+      <div class="max-w-5xl mx-auto space-y-2">
+        <div class="text-xs font-extrabold tracking-widest uppercase text-[#FF6B1A]">ESSAYS · 深度長文</div>
+        <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">系統拆解與長篇觀點</h1>
+        <p class="text-sm sm:text-base text-slate-600 max-w-2xl">每篇長文皆以跨學科模型交叉推演，摒棄情緒雞湯，直奔結構本質與落地行動。</p>
+      </div>
+    </div>
+    <div class="max-w-5xl mx-auto px-4 sm:px-5 pt-10 grid grid-cols-1 md:grid-cols-2 gap-5">
+      ${G.pub.essays.map(e => `
+        <a href="#/essay/${e.slug}" class="ed-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-4 group">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2"><span class="text-[11px] font-extrabold tracking-widest uppercase text-[#FF6B1A]">${esc(e.category)}</span><span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-semibold">${esc(e.stage)}</span></div>
+              <span class="text-slate-400 group-hover:text-[#FF6B1A]">${ic("arrowUR", 16)}</span>
+            </div>
+            <h2 class="text-xl font-extrabold tracking-tight text-slate-900 group-hover:text-[#FF6B1A] transition-colors">${esc(e.title)}</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">${esc(e.subtitle)}</p>
+          </div>
+          <div class="flex items-center justify-between pt-4 border-t border-slate-100 text-xs text-slate-400 font-mono">
+            <span>${esc(e.date)}</span>
+            <span>閱讀約 ${esc(e.readTime)}</span>
+          </div>
+        </a>`).join("")}
+    </div>`;
+}
+
+function renderSingleEssay(slug) {
+  const idx = G.pub.essays.findIndex(e => e.slug === slug);
+  if (idx === -1) return `<div class="max-w-3xl mx-auto px-5 py-20 text-center text-slate-500">找不到這篇文章。<a href="#/essays" class="text-[#FF6B1A] font-bold ml-2">返回列表</a></div>`;
+  const e = G.pub.essays[idx];
+  const prev = idx > 0 ? G.pub.essays[idx - 1] : null;
+  const next = idx < G.pub.essays.length - 1 ? G.pub.essays[idx + 1] : null;
+
+  const relatedLinks = (e.related || []).map(id => {
+    const m = G.modelMap[id];
+    if (m) return `<a href="#/model/${m.id}" class="block py-1.5 text-xs font-semibold text-slate-700 hover:text-[#FF6B1A] transition-colors"><span class="font-mono text-[#FF6B1A] mr-1.5">#${padId(m.id)}</span>${esc(m.name)}</a>`;
+    return `<button onclick="openVaultModal()" class="block w-full text-left py-1.5 text-xs text-slate-400 hover:text-[#FF6B1A] cursor-pointer"><span class="font-mono mr-1.5">#${padId(id)}</span>解鎖私密書房查看</button>`;
+  }).join("");
+
+  return `
+    <div class="max-w-5xl mx-auto px-4 sm:px-5 pt-4 pb-8">
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-xs text-slate-500 mb-6 flex-wrap">
+        <a href="#/" class="hover:text-[#FF6B1A]">Oscar Garden</a>
+        <span>/</span>
+        <a href="#/essays" class="hover:text-[#FF6B1A]">深度長文</a>
+        <span>/</span>
+        <span class="text-slate-900 font-semibold truncate">${esc(e.title)}</span>
+      </nav>
+
+      <!-- Hyday /docs 2-Column Editorial Layout (70% Article + 30% Sticky TOC/RELATED) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <article class="lg:col-span-8 bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-xs">
+          <div class="space-y-3 pb-7 border-b border-slate-200">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="text-xs font-extrabold tracking-widest uppercase text-[#FF6B1A]">${esc(e.category)}</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 font-semibold">${esc(e.stage)}</span>
+              <span class="text-xs font-mono text-slate-400">${esc(e.date)} · 約 ${esc(e.readTime)}</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 leading-tight">${esc(e.title)}</h1>
+            <p class="text-base text-slate-500 leading-relaxed">${esc(e.subtitle)}</p>
+          </div>
+
+          <div class="pt-6">${e.html}</div>
+
+          <!-- Previous / Next Pagination -->
+          <div class="mt-12 pt-6 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${prev ? `<a href="#/essay/${prev.slug}" class="ed-card rounded-2xl p-4 text-left space-y-1"><div class="text-[11px] font-bold text-slate-400 flex items-center gap-1">${ic("arrowL", 12)}<span>上一篇</span></div><div class="text-sm font-bold text-slate-900">${esc(prev.title)}</div></a>` : `<div></div>`}
+            ${next ? `<a href="#/essay/${next.slug}" class="ed-card rounded-2xl p-4 sm:text-right space-y-1"><div class="text-[11px] font-bold text-slate-400 flex items-center sm:justify-end gap-1"><span>下一篇</span>${ic("arrowR", 12)}</div><div class="text-sm font-bold text-slate-900">${esc(next.title)}</div></a>` : `<div></div>`}
+          </div>
+        </article>
+
+        <!-- Right Sticky Complementary Sidebar (Hyday Signature 2px Black Top Rules) -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-24 space-y-8">
+          <div class="side-rule space-y-2.5">
+            <div class="text-[11px] font-extrabold tracking-widest uppercase text-slate-900">TOC · 本頁目錄</div>
+            <nav id="articleToc" class="space-y-0.5">
+              ${e.toc.map(h => `<a href="javascript:void(0)" data-toc="${h.id}" onclick="document.getElementById('${h.id}')?.scrollIntoView({behavior:'smooth'})" class="toc-link ${h.level===3?'pl-3.5 text-[12px]':''}">${esc(h.text)}</a>`).join("")}
+            </nav>
+          </div>
+
+          <div class="side-rule space-y-2.5">
+            <div class="text-[11px] font-extrabold tracking-widest uppercase text-slate-900">RELATED · 關聯思維模型</div>
+            <div class="divide-y divide-slate-100">${relatedLinks}</div>
+            <a href="#/models" class="inline-flex items-center gap-1.5 pt-2 text-xs font-bold text-[#FF6B1A] hover:underline">${ic("book", 13)}<span>瀏覽完整模型目錄</span></a>
+          </div>
+        </aside>
+      </div>
+    </div>`;
+}
+
+function renderModelsIndex() {
+  const unlocked = !!G.vault;
+  const q = G.modelSearch.trim().toLowerCase();
+  const list = G.allModels.filter(m => {
+    if (G.modelFilterDomain !== "ALL" && m.domain !== G.modelFilterDomain) return false;
+    if (!q) return true;
+    return ["#" + padId(m.id), m.name, m.en, m.core, m.east, m.example].join(" ").toLowerCase().includes(q);
+  });
+
+  const availDomains = [...new Set(G.allModels.map(m => m.domain))];
+
+  return `
+    <div class="subhero-ambient -mt-20 sm:-mt-24 pt-28 sm:pt-32 pb-10 px-4 border-b border-slate-100">
+      <div class="max-w-5xl mx-auto flex flex-wrap items-end justify-between gap-4">
+        <div class="space-y-2">
+          <div class="text-xs font-extrabold tracking-widest uppercase text-[#FF6B1A]">MENTAL MODELS · ${unlocked ? "全 190 條已解鎖" : "公開精選 30 條"}</div>
+          <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">跨學科思維模型庫</h1>
+          <p class="text-sm text-slate-600">點擊任意模型進入 Hyday 式雙欄閱讀頁，含東方雙軌心法、真實範例與失效邊界。</p>
+        </div>
+        ${!unlocked ? `<button onclick="openVaultModal()" class="px-4 py-2.5 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">${ic("lock", 13)}<span>輸入 PIN 解鎖全部 190 條</span></button>` : `<button onclick="lockVault()" class="px-4 py-2 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold flex items-center gap-1.5 cursor-pointer">${ic("unlock", 13)}<span>已解鎖全 190 條（點此上鎖）</span></button>`}
+      </div>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-5 pt-8 space-y-6">
+      <div class="space-y-3">
+        <div class="relative max-w-md">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">${ic("search", 15)}</span>
+          <input id="modelFilterInput" value="${esc(G.modelSearch)}" oninput="updateModelGridOnly(this.value)" placeholder="篩選模型名稱、核心或東方心法..." class="w-full pl-10 pr-4 py-2.5 rounded-full border border-slate-200 bg-slate-50 focus:bg-white focus:border-[#FF6B1A] text-sm outline-none transition-colors" />
+        </div>
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+          <button onclick="G.modelFilterDomain='ALL'; route();" class="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer ${G.modelFilterDomain==='ALL'?'bg-slate-900 text-white':'bg-slate-100 text-slate-600 hover:bg-slate-200'}">全部 (${G.allModels.length})</button>
+          ${G.pub.domains.filter(d => availDomains.includes(d.id)).map(d => `
+            <button onclick="G.modelFilterDomain='${d.id}'; route();" class="px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer ${G.modelFilterDomain===d.id?'bg-[#FF6B1A] text-white':'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${d.id} ${esc(d.short)}</button>`).join("")}
+        </div>
+      </div>
+
+      <div id="modelsIndexGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        ${renderModelCardsHtml(list)}
+      </div>
+    </div>`;
+}
+
+function renderModelCardsHtml(list) {
+  if (!list.length) return `<div class="col-span-full py-12 text-center text-sm text-slate-400">找不到符合的模型</div>`;
+  const audioSet = new Set(G.vault ? G.vault.audioIds : []);
+  return list.map(m => {
+    const d = G.domainMap[m.domain];
+    return `<a href="#/model/${m.id}" class="ed-card rounded-2xl p-5 flex flex-col justify-between gap-3 group">
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-[11px] font-mono font-bold">
+          <span class="text-[#FF6B1A]">#${padId(m.id)} · ${esc(d ? d.short : m.domain)}</span>
+          <span class="flex items-center gap-1.5">
+            ${audioSet.has(m.id) ? `<span class="text-emerald-600" title="含台灣女聲導讀">${ic("wave", 13)}</span>` : ""}
+            <span class="text-slate-300 group-hover:text-[#FF6B1A]">${ic("arrowUR", 14)}</span>
+          </span>
+        </div>
+        <h3 class="text-base font-extrabold text-slate-900 group-hover:text-[#FF6B1A] transition-colors">${esc(m.name)}</h3>
+        <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">${esc(m.core)}</p>
+      </div>
+      <div class="text-[11px] font-mono text-slate-400 truncate pt-2 border-t border-slate-100">${esc(m.en)}</div>
+    </a>`;
+  }).join("");
+}
+
+function updateModelGridOnly(val) {
+  G.modelSearch = val;
+  const q = val.trim().toLowerCase();
+  const list = G.allModels.filter(m => {
+    if (G.modelFilterDomain !== "ALL" && m.domain !== G.modelFilterDomain) return false;
+    if (!q) return true;
+    return ["#" + padId(m.id), m.name, m.en, m.core, m.east, m.example].join(" ").toLowerCase().includes(q);
+  });
+  const grid = document.getElementById("modelsIndexGrid");
+  if (grid) grid.innerHTML = renderModelCardsHtml(list);
+}
+
+function renderSingleModel(id) {
+  const m = G.modelMap[id];
+  if (!m) {
+    return `<div class="max-w-xl mx-auto px-5 py-20 text-center space-y-4">
+      <div class="w-12 h-12 rounded-2xl bg-[#FFF4EC] text-[#FF6B1A] mx-auto flex items-center justify-center">${ic("lock", 22)}</div>
+      <h1 class="text-xl font-extrabold text-slate-900">模型 #${padId(id)} 位於私密書房</h1>
+      <p class="text-sm text-slate-600">此條目收錄在 AES-256-GCM 加密私密庫中，輸入你的專屬 PIN 碼即可在瀏覽器本機瞬間解密閱讀。</p>
+      <div class="flex justify-center gap-2 pt-2">
+        <button onclick="openVaultModal()" class="px-5 py-2.5 rounded-full bg-slate-900 text-white text-xs font-bold cursor-pointer">輸入 PIN 解鎖</button>
+        <a href="#/models" class="px-5 py-2.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">返回公開模型庫</a>
+      </div>
+    </div>`;
+  }
+
+  const d = G.domainMap[m.domain];
+  const idx = G.allModels.findIndex(x => x.id === m.id);
+  const prev = idx > 0 ? G.allModels[idx - 1] : null;
+  const next = idx < G.allModels.length - 1 ? G.allModels[idx + 1] : null;
+  const sameDomain = G.allModels.filter(x => x.domain === m.domain && x.id !== m.id).slice(0, 4);
+  const relEssays = G.pub.essays.filter(e => (e.related || []).includes(m.id));
+  const hasAudio = G.vault && G.vault.audioIds && G.vault.audioIds.includes(m.id);
+  const audioSrc = hasAudio ? `${G.vault.audioBaseUrl}${m.id}.mp3` : "";
+
+  const toc = [
+    { id: "m-core", text: "一、核心本質" },
+    { id: "m-example", text: "二、真實實戰範例" },
+    { id: "m-east", text: "三、東方智慧雙軌心法" },
+    { id: "m-questions", text: "四、實戰拆解關鍵問句" },
+    { id: "m-trap", text: "五、濫用陷阱與失效邊界" }
+  ];
+
+  return `
+    <div class="max-w-5xl mx-auto px-4 sm:px-5 pt-4 pb-8">
+      <nav class="flex items-center gap-2 text-xs text-slate-500 mb-6 flex-wrap">
+        <a href="#/" class="hover:text-[#FF6B1A]">Oscar Garden</a>
+        <span>/</span>
+        <a href="#/models" class="hover:text-[#FF6B1A]">思維模型</a>
+        <span>/</span>
+        <span class="text-slate-900 font-semibold">#${padId(m.id)} ${esc(m.name)}</span>
+      </nav>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <article class="lg:col-span-8 bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-xs space-y-6">
+          <div class="space-y-2.5 pb-6 border-b border-slate-200">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="text-xs font-extrabold tracking-widest uppercase text-[#FF6B1A] font-mono">MODEL #${padId(m.id)}</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 font-semibold">${d ? `${d.id} ${esc(d.name)}` : m.domain}</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">${esc(m.name)}</h1>
+            <p class="text-sm font-mono text-slate-400">${esc(m.en)}</p>
+          </div>
+
+          ${hasAudio ? `
+            <div class="rounded-2xl bg-[#FFF7F2] border border-[#FF6B1A]/25 p-4 space-y-2.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-[#FF6B1A] flex items-center gap-1.5">${ic("wave", 14)}<span>台灣神經女聲導讀（48kbps 串流）</span></span>
+                <span class="font-mono text-slate-400">HsiaoChenNeural</span>
+              </div>
+              <audio controls playsinline preload="metadata" src="${audioSrc}" style="width:100%; height:40px;"></audio>
+            </div>` : ""}
+
+          <section>
+            <h2 id="m-core" class="doc-h2" style="margin-top:0; padding-top:0; border-top:none;">一、核心本質</h2>
+            <p class="doc-p">${fmtRich(m.core)}</p>
+          </section>
+
+          <section>
+            <h2 id="m-example" class="doc-h2">二、真實實戰範例</h2>
+            <div class="doc-callout">
+              <div class="doc-callout-kicker">CASE STUDY</div>
+              <div class="doc-callout-body">${fmtRich(m.example)}</div>
+            </div>
+          </section>
+
+          <section>
+            <h2 id="m-east" class="doc-h2">三、東方智慧雙軌心法</h2>
+            <div class="doc-callout doc-callout-tip">
+              <div class="doc-callout-kicker">EASTERN PARALLEL · 兵法 / 道家 / 法家</div>
+              <div class="doc-callout-body">${fmtRich(m.east)}</div>
+            </div>
+          </section>
+
+          <section>
+            <h2 id="m-questions" class="doc-h2">四、實戰拆解關鍵問句</h2>
+            <ol class="doc-ol">
+              ${(m.questions || []).map(q => `<li>${fmtRich(q)}</li>`).join("")}
+            </ol>
+          </section>
+
+          <section>
+            <h2 id="m-trap" class="doc-h2">五、濫用陷阱與失效邊界</h2>
+            <div class="doc-callout doc-callout-warning">
+              <div class="doc-callout-kicker">BOUNDARY & ANTI-PATTERN</div>
+              <div class="doc-callout-body">${fmtRich(m.trap)}</div>
+            </div>
+          </section>
+
+          <div class="mt-10 pt-6 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${prev ? `<a href="#/model/${prev.id}" class="ed-card rounded-2xl p-4 text-left space-y-1"><div class="text-[11px] font-bold text-slate-400 flex items-center gap-1">${ic("arrowL", 12)}<span>上一條</span></div><div class="text-sm font-bold text-slate-900">#${padId(prev.id)} ${esc(prev.name)}</div></a>` : `<div></div>`}
+            ${next ? `<a href="#/model/${next.id}" class="ed-card rounded-2xl p-4 sm:text-right space-y-1"><div class="text-[11px] font-bold text-slate-400 flex items-center sm:justify-end gap-1"><span>下一條</span>${ic("arrowR", 12)}</div><div class="text-sm font-bold text-slate-900">#${padId(next.id)} ${esc(next.name)}</div></a>` : `<div></div>`}
+          </div>
+        </article>
+
+        <aside class="lg:col-span-4 lg:sticky lg:top-24 space-y-8">
+          <div class="side-rule space-y-2">
+            <div class="text-[11px] font-extrabold tracking-widest uppercase text-slate-900">TOC · 本頁目錄</div>
+            <nav id="articleToc" class="space-y-0.5">
+              ${toc.map(h => `<a href="javascript:void(0)" data-toc="${h.id}" onclick="document.getElementById('${h.id}')?.scrollIntoView({behavior:'smooth'})" class="toc-link">${h.text}</a>`).join("")}
+            </nav>
+          </div>
+
+          <div class="side-rule space-y-2.5">
+            <div class="text-[11px] font-extrabold tracking-widest uppercase text-slate-900">RELATED · 同領域與關聯長文</div>
+            <div class="divide-y divide-slate-100">
+              ${relEssays.map(e => `<a href="#/essay/${e.slug}" class="block py-1.5 text-xs font-bold text-[#FF6B1A] hover:underline">長文：${esc(e.title)}</a>`).join("")}
+              ${sameDomain.map(x => `<a href="#/model/${x.id}" class="block py-1.5 text-xs font-semibold text-slate-700 hover:text-[#FF6B1A]"><span class="font-mono text-[#FF6B1A] mr-1.5">#${padId(x.id)}</span>${esc(x.name)}</a>`).join("")}
+            </div>
+            <a href="#/models" class="inline-flex items-center gap-1.5 pt-2 text-xs font-bold text-[#FF6B1A] hover:underline">${ic("book", 13)}<span>查看全部模型</span></a>
+          </div>
+        </aside>
+      </div>
+    </div>`;
+}
+
+function renderNotesPage() {
+  const rotates = ["-1.4deg", "1.1deg", "-0.8deg", "1.4deg", "-1.1deg", "0.9deg", "-1.3deg", "1.0deg", "-0.7deg", "1.2deg"];
+  const clsMap = { cream: "note-cream", orange: "note-orange", obsidian: "note-obsidian", sand: "note-sand" };
+  return `
+    <div class="subhero-ambient -mt-20 sm:-mt-24 pt-28 sm:pt-32 pb-10 px-4 border-b border-slate-100">
+      <div class="max-w-5xl mx-auto space-y-2">
+        <div class="text-xs font-extrabold tracking-widest uppercase text-[#FF6B1A]">FIELD NOTES · 靈感紙卡牆</div>
+        <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">高密度思維紙卡</h1>
+        <p class="text-sm sm:text-base text-slate-600 max-w-2xl">將經過真實商場、市場與人際局勢壓測過的決策鐵律濃縮成一張張隨手紙卡。點擊展開脈絡與關聯模型。</p>
+      </div>
+    </div>
+    <div class="max-w-5xl mx-auto px-4 sm:px-5 pt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      ${G.pub.fieldNotes.map((n, idx) => {
+        const isDark = n.style === "obsidian" || n.style === "orange";
+        return `<button onclick="openNoteModal(${idx})" style="transform: rotate(${rotates[idx % rotates.length]});" class="note-card ${clsMap[n.style]} rounded-2xl p-6 text-left flex flex-col justify-between gap-4 cursor-pointer">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-[11px] font-mono font-bold uppercase tracking-wider ${isDark ? 'text-white/75' : 'text-[#FF6B1A]'}">
+              <span>OSCAR ${esc(n.no)}</span><span>${esc(n.tag)}</span>
+            </div>
+            <h2 class="text-base font-extrabold leading-snug">${esc(n.title)}</h2>
+            <p class="text-sm leading-relaxed ${isDark ? 'text-white/90' : 'text-slate-700'}">「${esc(n.quote)}」</p>
+          </div>
+          <div class="text-[11px] font-mono ${isDark ? 'text-white/65' : 'text-slate-400'}">點擊展開完整脈絡 →</div>
+        </button>`;
+      }).join("")}
+    </div>`;
+}
+
+function renderAboutPage() {
+  return `
+    <div class="subhero-ambient -mt-20 sm:-mt-24 pt-28 sm:pt-32 pb-10 px-4 border-b border-slate-100">
+      <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div class="space-y-2.5 max-w-xl">
+          <div class="text-xs font-extrabold tracking-widest uppercase text-[#FF6B1A]">ABOUT & NOW</div>
+          <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">關於 Oscar 的思維書房</h1>
+          <p class="text-base text-slate-600 leading-relaxed">
+            理性策略家 × 終身系統學習者。這座數位花園記錄我如何用心理學、經濟激勵、賽局論與東方古典智慧拆解商業變現、市場週期與合作博弈。
+          </p>
+        </div>
+        <div class="shrink-0">${svgBookplate()}</div>
+      </div>
+    </div>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-5 pt-10 space-y-10">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        ${[
+          ["01 · 世界觀", "心理與認知驅動", "預設人是非理性的；看任何局先拆穿面子、恐懼、貪婪與激勵錯位。"],
+          ["02 · 防火牆", "實然看局，應然出手", "分析現實 100% 冰冷不帶幻想；自己出手則守死信用、自主與長期底線。"],
+          ["03 · 決策法", "底線 × 迭代 × 複利", "先鎖穩安全邊際，再用小步快驗與高槓桿系統滾出 5–10 年護城河。"]
+        ].map(([k,t,d]) => `<div class="ed-card rounded-2xl p-5 space-y-2"><div class="text-[11px] font-mono font-extrabold text-[#FF6B1A]">${k}</div><h2 class="text-base font-extrabold text-slate-900">${t}</h2><p class="text-xs text-slate-600 leading-relaxed">${d}</p></div>`).join("")}
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div>
+            <div class="text-[11px] font-extrabold tracking-widest uppercase text-[#FF6B1A]">NOW · 此刻正在關注</div>
+            <h2 class="text-lg font-extrabold text-slate-900 mt-0.5">2026 冬季研究主線</h2>
+          </div>
+          <span class="text-xs font-mono text-slate-400">Updated 2026-12-25</span>
+        </div>
+        <ul class="doc-ul">
+          <li><strong>AI 時代一人超級公司與高毛利工作流</strong>：探索如何用輕資產與 AI 代理軍團取代線性苦工，將過渡期紅利穩定轉為終局硬資產。</li>
+          <li><strong>合夥股權結構與組織激勵防呆</strong>：將合夥試婚、歸屬懸崖、死鎖霰彈槍與職場防火牆寫進可複用的標準檢查表。</li>
+          <li><strong>數位花園長期複利寫作</strong>：持續把碎片靈感、書摘與深度實戰復盤種進這座書房，打造能經得起五年檢驗的公開作品集。</li>
+        </ul>
+      </div>
+
+      <div class="rounded-2xl bg-slate-50 border border-slate-200 p-6 flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="text-sm font-extrabold text-slate-900">交流與聯絡</div>
+          <p class="text-xs text-slate-500">歡迎對跨學科思維模型、商業策略拆解或 AI 工作流有共鳴的朋友交流（社群與信箱入口可隨時更新）。</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="https://github.com/mamiruwang-lang" target="_blank" rel="noopener" class="px-4 py-2 rounded-full bg-white border border-slate-200 hover:border-[#FF6B1A] text-xs font-bold text-slate-800">GitHub ↗</a>
+          <a href="https://mamiruwang-lang.github.io/oscar-strategy-lab/" target="_blank" rel="noopener" class="px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-bold">暗黑練功房 ↗</a>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderVaultPage() {
+  if (!G.vault) {
+    return `<div class="max-w-xl mx-auto px-5 py-20 text-center space-y-4">
+      <div class="w-12 h-12 rounded-2xl bg-[#FFF4EC] text-[#FF6B1A] mx-auto flex items-center justify-center">${ic("lock", 22)}</div>
+      <h1 class="text-2xl font-extrabold text-slate-900">私密書房尚未解鎖</h1>
+      <p class="text-sm text-slate-600">輸入專屬 PIN 碼於本機解密全 190 條模型、12 條 OS 防呆補丁、14 號想法庫與 90 集台灣神經女聲導讀。</p>
+      <button onclick="openVaultModal()" class="px-6 py-3 rounded-full bg-slate-900 text-white text-xs font-bold cursor-pointer">輸入 PIN 解鎖私密書房</button>
+    </div>`;
+  }
+
+  return `
+    <div class="subhero-ambient -mt-20 sm:-mt-24 pt-28 sm:pt-32 pb-10 px-4 border-b border-slate-100">
+      <div class="max-w-5xl mx-auto flex flex-wrap items-end justify-between gap-4">
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-widest uppercase text-emerald-700">${ic("unlock", 13)}<span>PRIVATE VAULT UNLOCKED · AES-256-GCM</span></div>
+          <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">Oscar 私密書房</h1>
+          <p class="text-sm text-slate-600">全 190 條思維模型已解鎖至主索引與 ⌘K 搜尋，以下為你的個人 OS 防呆補丁與 14 號想法庫。</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="#/models" class="px-4 py-2.5 rounded-full bg-slate-900 text-white text-xs font-bold">瀏覽全部 190 條模型 →</a>
+          <button onclick="lockVault()" class="px-4 py-2.5 rounded-full bg-white border border-slate-200 hover:border-rose-400 text-xs font-bold text-slate-700 cursor-pointer">立即上鎖</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-5 pt-10 space-y-12">
+      <!-- 12 OS Patches -->
+      <section class="space-y-5">
+        <div class="border-b border-slate-200 pb-3">
+          <div class="text-xs font-extrabold tracking-widest uppercase text-[#FF6B1A]">OS PATCHES · 防呆與實戰鐵律</div>
+          <h2 class="text-xl font-extrabold text-slate-900 mt-1">12 條個人核心防呆補丁（Patch #001–#012）</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${G.vault.patches.map(p => `
+            <article class="ed-card rounded-2xl p-5 space-y-2.5">
+              <div class="flex items-center justify-between gap-2 text-xs font-mono">
+                <span class="font-extrabold px-2 py-0.5 rounded bg-[#FFF4EC] text-[#FF6B1A]">Patch #${esc(p.id)}</span>
+                <span class="text-slate-400 truncate">${esc(p.models)}</span>
+              </div>
+              <h3 class="text-base font-extrabold text-slate-900">${esc(p.title)}</h3>
+              <p class="text-xs text-slate-600 leading-relaxed"><strong class="text-rose-600">觸發場景：</strong>${fmtRich(p.trigger)}</p>
+              <div class="rounded-xl bg-slate-50 border border-slate-100 p-3 text-xs text-slate-700 leading-relaxed"><strong class="text-emerald-700">反制動作：</strong>${fmtRich(p.action)}</div>
+            </article>`).join("")}
+        </div>
+      </section>
+
+      <!-- 14 Ideas Vault -->
+      <section class="space-y-4">
+        <div class="border-b border-slate-200 pb-3">
+          <div class="text-xs font-extrabold tracking-widest uppercase text-[#FF6B1A]">IDEAS VAULT · 14 號想法庫</div>
+          <h2 class="text-xl font-extrabold text-slate-900 mt-1">只增不改個人靈感存檔</h2>
+        </div>
+        ${G.vault.ideas.length ? `<div class="space-y-3">${G.vault.ideas.map(it => `<div class="ed-card rounded-2xl p-5 space-y-2"><h3 class="text-sm font-extrabold text-slate-900">${esc(it.header)}</h3><p class="text-xs text-slate-600 whitespace-pre-wrap leading-relaxed">${esc(it.body)}</p></div>`).join("")}</div>`
+          : `<div class="rounded-2xl bg-slate-50 border border-dashed border-slate-300 p-8 text-center space-y-2">
+              <div class="text-sm font-bold text-slate-700">14 號私密想法庫已就緒（目前等待收錄 Idea #001）</div>
+              <p class="text-xs text-slate-500">隨時在對話中說「記進想法庫：你的原話」，我會原字保留寫入並重新 AES-256-GCM 加密同步到這裡。</p>
+            </div>`}
+      </section>
+    </div>`;
+}
+
+// ============================================================
+// 8. ROUTER & LIVE TOC SCROLLSPY
+// ============================================================
+function setupTocScrollSpy() {
+  if (G.tocObserver) { G.tocObserver.disconnect(); G.tocObserver = null; }
+  const links = Array.from(document.querySelectorAll("#articleToc [data-toc]"));
+  if (!links.length) return;
+  const targets = links.map(a => document.getElementById(a.getAttribute("data-toc"))).filter(Boolean);
+  const activate = id => links.forEach(a => a.classList.toggle("active", a.getAttribute("data-toc") === id));
+  activate(links[0].getAttribute("data-toc"));
+
+  G.tocObserver = new IntersectionObserver(entries => {
+    const vis = entries.filter(e => e.isIntersecting).sort((a,b) => a.boundingClientRect.top - b.boundingClientRect.top);
+    if (vis.length) activate(vis[0].target.id);
+  }, { rootMargin: "-90px 0px -65% 0px", threshold: 0 });
+  targets.forEach(t => G.tocObserver.observe(t));
+}
+
+function route() {
+  if (!G.pub) return;
+  closeMobileMenu();
+  const h = location.hash || "#/";
+  let html = "";
+  if (h.startsWith("#/essay/")) html = renderSingleEssay(h.slice(8));
+  else if (h === "#/essays") html = renderEssaysIndex();
+  else if (h.startsWith("#/model/")) html = renderSingleModel(Number(h.slice(8)));
+  else if (h === "#/models") html = renderModelsIndex();
+  else if (h === "#/notes") html = renderNotesPage();
+  else if (h === "#/about") html = renderAboutPage();
+  else if (h === "#/vault") html = renderVaultPage();
+  else html = renderHome();
+
+  document.getElementById("appMain").innerHTML = html;
+  updateNavChrome();
+  window.scrollTo({ top: 0, behavior: "instant" });
+  setupTocScrollSpy();
+}
+
+// Keyboard Shortcuts (⌘K / Ctrl+K + Esc)
+document.addEventListener("keydown", e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+    e.preventDefault();
+    const sm = document.getElementById("searchModal");
+    if (sm.classList.contains("hidden")) openSearch(); else closeSearch();
+  } else if (e.key === "Escape") {
+    closeSearch(); closeNoteModal(); closeVaultModal(); closeMobileMenu();
+  }
+});
+
+// Boot
+async function boot() {
+  document.getElementById("hdrSearchIc").innerHTML = ic("search", 14);
+  document.getElementById("hdrLabArrow").innerHTML = ic("arrowUR", 12);
+  document.getElementById("mobLabArrow").innerHTML = ic("arrowUR", 12);
+  document.getElementById("mobileMenuBtn").innerHTML = ic("menu", 17);
+  document.getElementById("smSearchIc").innerHTML = ic("search", 16);
+  document.getElementById("smCloseIc").innerHTML = ic("close", 16);
+  document.getElementById("vmCloseIc").innerHTML = ic("close", 15);
+
+  const resp = await fetch("./data/public.json");
+  G.pub = await resp.json();
+
+  // Auto-restore private vault if already unlocked during this browser session
+  try {
+    const savedPin = sessionStorage.getItem("oscar_garden_pin");
+    if (savedPin) G.vault = await decryptVaultWithPin(savedPin);
+  } catch (_) {}
+
+  rebuildModelIndex();
+  window.addEventListener("hashchange", route);
+  route();
+}
+boot();
+</script>
+</body>
+</html>
